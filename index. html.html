@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Этикетка — подкаст о тканях</title>
+    <style>
+        /* ===== БАЗОВЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f7f4f0;
+            color: #2c2c2c;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+            overflow: hidden;
+        }
+        header {
+            padding: 25px 30px 15px 30px;
+            border-bottom: 1px solid #e6dfd6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2b3b4a;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            font-weight: normal;
+            font-size: 16px;
+            color: #777;
+            display: block;
+        }
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: #717b84;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background-color: #e8f0e8;
+        }
+        nav a.active {
+            background-color: #717b84;
+            color: white;
+        }
+        .page {
+            display: none;
+            padding: 30px 35px 40px 35px;
+            animation: fade 0.3s;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        h1 {
+            font-size: 32px;
+            color: #2b3b4a;
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-size: 24px;
+            color: #2b3b4a;
+            margin: 25px 0 10px 0;
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #717b84;
+            margin-bottom: 16px;
+        }
+        ul {
+            margin: 10px 0 20px 25px;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+        a {
+            color: #717b84;
+            text-decoration: underline;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #4c5195;
+            color: white !important;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 17px;
+            transition: 0.2s;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #3b4070;
+        }
+
+        /* ===== СТИЛИ ДЛЯ КАРТОЧЕК ТКАНЕЙ (СЛЕВА — КАРТИНКА, СПРАВА — ТЕКСТ) ===== */
+        .tissue-card {
+            background: #faf8f5;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid #e6dfd6;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 40px; /* ← отступ между картинкой и текстом */
+        }
+        .tissue-card .image-block {
+            flex: 0 0 150px; /* ← ширина картинки */
+            max-width: 150px;
+        }
+        .tissue-card .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+        .tissue-card .text-block {
+            flex: 1;
+            min-width: 200px;
+            text-align: left; /* ← текст по левому краю */
+        }
+        .tissue-card .text-block .meta {
+            font-size: 15px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        .tissue-card .text-block .meta strong {
+            color: #31368c;
+        }
+        .tissue-card .text-block p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #3a3a3a;
+            margin-bottom: 16px;
+        }
+        .tissue-card .btn-wrapper {
+            width: 100%;
+            text-align: center; /* ← кнопка по центру */
+            margin-top: 20px;
+        }
+        .tissue-card .btn-wrapper .btn {
+            display: inline-block;
+        }
+
+        footer {
+            border-top: 1px solid #e6dfd6;
+            padding: 20px 35px;
+            text-align: center;
+            font-size: 15px;
+            color: #888;
+            background: #fcfaf7;
+        }
+
+        /* ===== АДАПТИВНОСТЬ (телефон) ===== */
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding: 20px;
+            }
+            nav {
+                gap: 10px;
+            }
+            nav a {
+                font-size: 14px;
+                padding: 6px 10px;
+            }
+            .page {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            p {
+                font-size: 16px;
+            }
+            .tissue-card {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                padding: 18px;
+            }
+            .tissue-card .image-block {
+                flex: 0 0 auto;
+                max-width: 100%;
+                width: 100%;
+            }
+            .tissue-card .text-block {
+                width: 100%;
+                text-align: left;
+            }
+            .tissue-card .btn-wrapper {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="logo">
+            Этикетка
+            <span>подкаст о составах одежды</span>
+        </div>
+        <nav id="menu">
+            <a href="#" class="active" data-page="about">О проекте</a>
+            <a href="#" data-page="len">Лён</a>
+            <a href="#" data-page="sherst">Шерсть</a>
+            <a href="#" data-page="viskoza">Вискоза</a>
+            <a href="#" data-page="hlopok">Хлопок</a>
+            <a href="#" data-page="info">Дополнительно</a>
+        </nav>
+    </header>
+
+    <!-- СТРАНИЦА 1: О ПРОЕКТЕ -->
+    <div id="about" class="page active">
+        <h1>О проекте</h1>
+        <p>
+            Подкаст «Этикетка» про то, как разобраться в составах, отличать лён от полиэстера и наоборот без переплат за красивую картинку. В выпусках: эксперты, тесты и памятка для самостоятельного расследования в магазинах.
+        </p>
+        <h2>Авторы</h2>
+        <ul>
+            <li><strong>Марина Шамамага</strong> — автор, сценарист и продюсер подкаста «Этикетка».</li>
+            <li><strong>Самира Татарова</strong> — звукорежиссёр и монтажёр подкаста «Этикетка».</li>
+        </ul>
+    </div>
+
+    <!-- СТРАНИЦА 2: ЛЁН -->
+    <div id="len" class="page">
+        <h1>Выпуск №2. Лён</h1>
+        <div class="tissue-card">
+            <div class="image-block">
+                <img src="oblozhka-len.jpg" alt="Обложка выпуска про лён">
+            </div>
+            <div class="text-block">
+                <div class="meta"><strong>Ткань:</strong> натуральная, из стеблей льна-долгунца</div>
+                <p>
+                    В этом выпуске разберемся: как лён стал одним из популярных тканей на рынке одежды? Заменяют ли его на полиэстер?<br>
+                    <strong>Эксперт выпуска:</strong> Яна Рифовна Сафарова – член Международной ассоциации искусствоведов, союза художников РФ.
+                </p>
+            </div>
+            <div class="btn-wrapper">
+                <a href="pamyatka-len.pdf" class="btn" download>📄 Скачать памятку (PDF)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА 3: ШЕРСТЬ -->
+    <div id="sherst" class="page">
+        <h1>Выпуск №3. Шерсть</h1>
+        <div class="tissue-card">
+            <div class="image-block">
+                <img src="oblozhka-sherst.jpg" alt="Обложка выпуска про шерсть">
+            </div>
+            <div class="text-block">
+                <div class="meta"><strong>Ткань:</strong> натуральное волокно животного происхождения</div>
+                <p>
+                    В выпуске разберемся среди множества видов шерсти: какая греет, какая колется и как не купить акрил под видом кашемира.<br>
+                    <strong>Эксперт выпуска:</strong> Ксения Владимировна Перминова – старший преподаватель кафедры конструирования и технологии швейных изделий СПбГУПТД, бывший модельер-конструктор ООО «Модный дом "Зима"» и ООО «Хелин Мехик», бывший конструктор ОП ДВО АО «Военторг-Запад».
+                </p>
+            </div>
+            <div class="btn-wrapper">
+                <a href="pamyatka-sherst.pdf" class="btn" download>📄 Скачать памятку (PDF)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА 4: ВИСКОЗА -->
+    <div id="viskoza" class="page">
+        <h1>Выпуск №4. Вискоза</h1>
+        <div class="tissue-card">
+            <div class="image-block">
+                <img src="oblozhka-viskoza.jpg" alt="Обложка выпуска про вискозу">
+            </div>
+            <div class="text-block">
+                <div class="meta"><strong>Ткань:</strong> искусственная, из целлюлозы (древесина, бамбук)</div>
+                <p>
+                    В этом выпуске разберемся: является ли производство вискозы токсичным? Для чего её лучше искать в составе?<br>
+                    <strong>Эксперт выпуска:</strong> Алла Александровна Буринская – профессор кафедры химических технологий им. проф. А. А. Хархарова, председатель методического Совета института прикладной химии и экологии и член Российского Союза химиков-текстильщиков и колористов.
+                </p>
+            </div>
+            <div class="btn-wrapper">
+                <a href="pamyatka-viskoza.pdf" class="btn" download>📄 Скачать памятку (PDF)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА 5: ХЛОПОК -->
+    <div id="hlopok" class="page">
+        <h1>Выпуск №5. Хлопок</h1>
+        <div class="tissue-card">
+            <div class="image-block">
+                <img src="oblozhka-hlopok.jpg" alt="Обложка выпуска про хлопок">
+            </div>
+            <div class="text-block">
+                <div class="meta"><strong>Ткань:</strong> натуральная, из семян хлопчатника</div>
+                <p>
+                    В этом выпуске разберемся: почему одна и та же футболка из хлопка может стоить 200 и 2000 рублей? Как определить по виду волокну срок носки вещи и есть ли обман покупателей одежды в магазине с громкими заявлениями в составе?<br>
+                    <strong>Эксперт выпуска:</strong> Дарья Сомова – бывший продавец и администратор сети магазинов одежды.
+                </p>
+            </div>
+            <div class="btn-wrapper">
+                <a href="pamyatka-hlopok.pdf" class="btn" download>📄 Скачать памятку (PDF)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА 6: ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ -->
+    <div id="info" class="page">
+        <h1>Дополнительная информация</h1>
+
+        <h2>Использованные шрифты в памятках</h2>
+        <p>
+            Шрифт <strong>Arteks Regular</strong> (разрешён для личного и коммерческого использования):<br>
+            <a href="https://ofont.ru/view/6028" target="_blank">https://ofont.ru/view/6028</a>
+        </p>
+        <p>
+            Шрифт <strong>Podarok Regular</strong> (разрешён для личного и коммерческого использования):<br>
+            <a href="https://ofont.ru/view/5778" target="_blank">https://ofont.ru/view/5778</a>
+        </p>
+        <ul>
+            <li><strong>Playfair Display</strong> — для заголовков.</li>
+            <li><strong>Roboto</strong> — для основного текста.</li>
+            <li><strong>Georgia</strong> — резервный шрифт.</li>
+        </ul>
+
+        <h2>Авторские права на обложки и материалы</h2>
+        <p>
+            Обложки созданы самостоятельно без использования Искусственного Интеллекта (ИИ) и чужих изображений/элементов. Авторские права на обложку принадлежат Марине Шамамага. Использование разрешено только с разрешения автора.
+        </p>
+        <ul>
+            <li><strong>Авторы:</strong> Марина Шамамага и Самира Татарова.</li>
+            <li><strong>Год:</strong> 2026.</li>
+            <li><strong>Сайт:</strong> <a href="#">этикетка.рф</a></li>
+        </ul>
+        <p>
+            Коммерческое использование материалов без письменного разрешения авторов запрещено.
+        </p>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer>
+        © 2026, Подкаст «Этикетка» — создано Мариной Шамамага и Самирой Татаровой
+    </footer>
+
+</div>
+
+<!-- ===== JAVASCRIPT: ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ ===== -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const menuLinks = document.querySelectorAll('#menu a');
+        const pages = document.querySelectorAll('.page');
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                menuLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                pages.forEach(p => p.classList.remove('active'));
+
+                const pageId = this.getAttribute('data-page');
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
